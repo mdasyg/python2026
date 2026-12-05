@@ -9,12 +9,16 @@ pygame.display.set_caption("First Game")
 
 
 
-walkRight = [pygame.image.load(f"R{i}.png") for i in range(1, 10)]
-walkLeft  = [pygame.image.load(f"L{i}.png") for i in range(1, 10)]
+walkRight = [pygame.image.load(f"Sprite/R{i}.png") for i in range(1, 10)]
+walkLeft  = [pygame.image.load(f"Sprite/L{i}.png") for i in range(1, 10)]
+
+enemyWalkRight = [pygame.image.load(f"Sprite/R{i}E.png") for i in range(1, 12)]
+enemyWalkLeft  = [pygame.image.load(f"Sprite/L{i}E.png") for i in range(1, 12)]
 
 
-bg = pygame.image.load('bg.jpg')
-char = pygame.image.load('standing.png')
+
+bg = pygame.image.load('Sprite/bg.jpg')
+char = pygame.image.load('Sprite/standing.png')
 
 x = 50
 y = 400
@@ -30,10 +34,15 @@ jumpCount = 10
 left = False
 right = False
 walkCount = 0
-
+enemyWalkCount = 0
+xe=0
+enemy_direction = "right"
 def redrawGameWindow():
     global walkCount
-    
+    global enemyWalkCount
+    global xe
+    global enemy_direction
+
     win.blit(bg, (0,0))  
     if walkCount + 1 >= 27:
         walkCount = 0
@@ -47,6 +56,29 @@ def redrawGameWindow():
     else:
         win.blit(char, (x, y))
         walkCount = 0
+
+    if enemyWalkCount + 1 >= 33:
+        enemyWalkCount = 0
+    
+    if enemy_direction == "left":
+        win.blit(enemyWalkLeft[enemyWalkCount//3], (xe, 400))
+        enemyWalkCount += 1
+        xe -= 1
+    elif enemy_direction == "right":
+        win.blit(enemyWalkRight[enemyWalkCount//3], (xe, 400))
+        enemyWalkCount += 1
+        xe += 1
+
+    if xe < 0:
+        xe = 0
+        enemy_direction="right"
+    elif xe > 500 - width:  
+        xe = 500 - width
+        enemy_direction="left"
+
+
+
+
         
     pygame.display.update() 
     
