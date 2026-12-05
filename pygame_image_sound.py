@@ -27,12 +27,14 @@ player_image.set_colorkey(WHITE)
 #tree_image.set_colorkey(BLACK)  
 tree_image=pygame.image.load("tree.png").convert_alpha()
 tree_image=pygame.transform.scale(tree_image, (100, 100))
+van_image=pygame.image.load("van.png").convert_alpha()
+van_image=pygame.transform.scale(van_image, (100, 100))
 
 
 click_sound = pygame.mixer.Sound("click.wav")
 pygame.mixer.music.load("bgmusic.wav")
 pygame.mixer.music.play(-1)
-
+ 
 
 def draw_stick_figure(screen,color,x,y):
     #head
@@ -94,6 +96,7 @@ while not done:
     draw_stick_figure(screen, RED, x1, y1)
     screen.blit(player_image, [x, y])
     screen.blit(tree_image, [100, 100])
+    screen.blit(van_image, [400, 300])
     
     pygame.display.flip()
     clock.tick(60)
